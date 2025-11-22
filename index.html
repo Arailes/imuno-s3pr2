@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo Completo: Imunologia Médica</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box; /* Garante que padding não aumente a largura */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+        p.subtitle { margin-top: 10px; opacity: 0.9; font-size: 1rem; }
+
+        h2 { 
+            color: var(--secondary-color); 
+            border-bottom: 2px solid #ddd; 
+            padding-bottom: 10px; 
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+        
+        h3 { color: var(--primary-color); margin-top: 25px; font-size: 1.4rem; }
+        h4 { color: #555; font-weight: bold; margin-top: 20px; }
+
+        /* Navegação por Botões (Tabs) */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 15px;
+            margin-bottom: 30px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-button {
+            background-color: var(--white);
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            flex: 1 1 auto; /* Flexível, mas não estica demais */
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .tab-button:hover {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-button.active {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Conteúdo das Abas */
+        .content-container {
+            width: 95%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            min-height: 400px;
+            margin-bottom: 50px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilo das Listas */
+        ul { padding-left: 25px; }
+        li { margin-bottom: 10px; }
+        strong { color: var(--primary-color); }
+
+        /* --- RESPONSIVIDADE (MOBILE) --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 1.5rem 1rem;
+            }
+
+            h1 { font-size: 1.6rem; }
+            
+            h2 { font-size: 1.5rem; }
+
+            .nav-container {
+                flex-direction: column; /* Empilha os botões */
+                gap: 8px;
+                padding: 0 10px;
+            }
+
+            .tab-button {
+                width: 100%; /* Botão ocupa toda a largura */
+                border-radius: 8px; /* Borda menos arredondada para parecer lista */
+                padding: 15px;
+            }
+
+            .content-container {
+                width: 100%; /* Remove margens laterais */
+                border-radius: 0; /* Remove bordas arredondadas no mobile */
+                padding: 20px 15px; /* Padding menor */
+                box-shadow: none;
+            }
+
+            ul { padding-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Guia de Revisão Imunologia Médica</h1>
+        <p class="subtitle">by Arailes Feitosa IDOMED Quixada-CE T6A</p>
+    </header>
+
+    <div class="nav-container">
+        <button class="tab-button active" onclick="openTab(event, 'transplantes')">1. Transplantes & Farmacologia</button>
+        <button class="tab-button" onclick="openTab(event, 'imunohemato')">2. Imuno-hematologia (ABO/Rh)</button>
+        <button class="tab-button" onclick="openTab(event, 'tumores')">3. Imunologia de Tumores</button>
+        <button class="tab-button" onclick="openTab(event, 'imunodeficiencia')">4. Imunodeficiências</button>
+        <button class="tab-button" onclick="openTab(event, 'diagnostico')">5. Imunodiagnóstico</button>
+    </div>
+
+    <div class="content-container">
+
+        <div id="transplantes" class="tab-content active">
+            <h2>Imunologia de Transplantes e Farmacologia</h2>
+
+            <h3>1. Mecanismos de Reconhecimento de Aloantígenos</h3>
+            <p>O sistema imune reconhece o enxerto como "não-próprio" através do Complexo Principal de Histocompatibilidade (MHC), chamado em humanos de HLA.</p>
+            <ul>
+                <li><strong>Via Direta (Alorreconhecimento Direto):</strong>
+                    <ul>
+                        <li><em>Mecanismo:</em> Células T do receptor reconhecem moléculas de MHC alogênico (do doador) intactas na superfície de Células Dendríticas (APCs) do próprio doador que migraram para os linfonodos.</li>
+                        <li><em>Consequência:</em> Gera uma resposta muito forte de células T CD8+ (CTLs) que matam diretamente as células do enxerto e células T CD4+ que produzem citocinas. Predominante na rejeição aguda precoce.</li>
+                    </ul>
+                </li>
+                <li><strong>Via Indireta (Alorreconhecimento Indireto):</strong>
+                    <ul>
+                        <li><em>Mecanismo:</em> APCs do receptor capturam, internalizam e processam antígenos do enxerto (MHC do doador). Esses peptídeos processados são apresentados no MHC próprio (do receptor) para as células T.</li>
+                        <li><em>Consequência:</em> Assemelha-se à resposta fisiológica a patógenos. É a via predominante na rejeição crônica e na produção de aloanticorpos.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>2. Tipos de Rejeição e seus Mecanismos</h3>
+            <ul>
+                <li><strong>Rejeição Hiperaguda (Minutos a horas):</strong>
+                    <ul>
+                        <li><em>Causa:</em> Presença de anticorpos pré-formados (IgM ou IgG) no receptor contra antígenos do doador (ABO ou HLA).</li>
+                        <li><em>Patogenia:</em> Anticorpos ligam-se ao endotélio do enxerto &rarr; Ativação do Complemento &rarr; Lesão endotelial, trombose, oclusão vascular e necrose isquêmica imediata.</li>
+                    </ul>
+                </li>
+                <li><strong>Rejeição Aguda (Dias a semanas):</strong>
+                    <ul>
+                        <li><em>Celular:</em> Linfócitos T CD8+ (CTLs) causam lise direta das células parenquimatosas e endoteliais (endotelialite). T CD4+ produzem citocinas (IFN-&gamma;) causando inflamação.</li>
+                        <li><em>Humoral:</em> Produção de novos anticorpos contra o enxerto, causando vasculite necrotizante.</li>
+                    </ul>
+                </li>
+                <li><strong>Rejeição Crônica (Meses a anos):</strong>
+                    <ul>
+                        <li><em>Mecanismo:</em> Resposta inflamatória crônica mediada por T CD4+ e citocinas (como TGF-&beta;) na parede dos vasos.</li>
+                        <li><em>Patogenia:</em> Proliferação de células musculares lisas da íntima vascular (arteriosclerose do enxerto), fibrose intersticial e atrofia tubular.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>3. Farmacologia: Imunossupressores</h3>
+            <ul>
+                <li><strong>Inibidores de Calcineurina (Ciclosporina A e Tacrolimus):</strong> Inibem a calcineurina, bloqueando a desfosforilação do fator de transcrição <strong>NFAT</strong>. Resultado: NFAT não entra no núcleo e ocorre o bloqueio da transcrição de <strong>IL-2</strong>.</li>
+                <li><strong>Inibidores de mTOR (Sirolimus e Everolimus):</strong> Inibem a proteína mTOR, bloqueando a transdução de sinal da IL-2 após ela se ligar ao receptor. Parada do ciclo celular em G1 &rarr; S.</li>
+                <li><strong>Antiproliferativos (Azatioprina e Micofenolato):</strong> Interferem na síntese de DNA (purinas), impedindo a proliferação linfocitária.</li>
+                <li><strong>Corticosteroides (Prednisona):</strong> Inibem NF-&kappa;B, reduzindo a transcrição de genes pró-inflamatórios (citocinas, moléculas de adesão).</li>
+                <li><strong>Biológicos:</strong> Basiliximab (Anti-CD25/IL-2R) e Rituximab (Anti-CD20/Células B).</li>
+            </ul>
+        </div>
+
+        <div id="imunohemato" class="tab-content">
+            <h2>Imuno-hematologia (Sistemas ABO e Rh)</h2>
+
+            <h3>1. Sistema ABO</h3>
+            <ul>
+                <li><strong>Natureza:</strong> Antígenos de carboidratos na membrana eritrocitária.</li>
+                <li><strong>Bioquímica:</strong>
+                    <ul>
+                        <li><strong>Gene H (FUT1):</strong> Codifica a enzima fucosiltransferase, que cria o <strong>Antígeno H</strong> (base para A e B).</li>
+                        <li><strong>Grupo A:</strong> Gene A codifica N-acetilgalactosaminiltransferase &rarr; Adiciona N-acetilgalactosamina ao Antígeno H.</li>
+                        <li><strong>Grupo B:</strong> Gene B codifica Galactosiltransferase &rarr; Adiciona Galactose ao Antígeno H.</li>
+                        <li><strong>Grupo O:</strong> Possui apenas o Antígeno H (sem enzimas adicionais). Genótipo <em>ii</em>.</li>
+                    </ul>
+                </li>
+                <li><strong>Fenótipo Bombaim (hh):</strong> Indivíduo sem gene H funcional. Não forma antígeno H. Produz anticorpos Anti-A, Anti-B e <strong>Anti-H</strong> (alto risco transfusional).</li>
+            </ul>
+
+            <h3>2. Sistema Rh</h3>
+            <ul>
+                <li><strong>Natureza:</strong> Proteínas transmembrana (altamente imunogênicas). O Antígeno D é o principal (Rh+ ou Rh-).</li>
+                <li><strong>Variantes do D:</strong>
+                    <ul>
+                        <li><strong>D Fraco:</strong> Menor quantidade de antígenos D, mas estrutura normal (mutações intracelulares).</li>
+                        <li><strong>D Parcial:</strong> Perda de epítopos (partes) do antígeno D (mutações extracelulares). Paciente pode produzir anti-D contra a parte que falta.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>3. Doenças e Testes</h3>
+            <ul>
+                <li><strong>Doença Hemolítica do Perinatal (DHPN):</strong> Mãe Rh- sensibilizada produz IgG anti-D que cruza a placenta e destrói hemácias do feto Rh+.</li>
+                <li><strong>Teste de Coombs (AGH):</strong>
+                    <ul>
+                        <li><strong>Direto (TAD):</strong> Detecta anticorpos ligados à hemácia <em>in vivo</em> (ex: DHPN, reação transfusional).</li>
+                        <li><strong>Indireto (PAI):</strong> Detecta anticorpos livres no plasma (triagem pré-transfusional).</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div id="tumores" class="tab-content">
+            <h2>Imunologia de Tumores</h2>
+
+            <h3>1. Teoria da Imunoedição (Os 3 "Es")</h3>
+            <ul>
+                <li><strong>Eliminação:</strong> O sistema imune reconhece e destrói células transformadas (Imunovigilância). Efetores: NK, CD8+, M1.</li>
+                <li><strong>Equilíbrio:</strong> Células tumorais sobrevivem em latência/dormência. O tumor não cresce, mas acumula mutações (seleção imunológica).</li>
+                <li><strong>Escape:</strong> O tumor vence o sistema imune e cresce clinicamente, estabelecendo um microambiente imunossupressor.</li>
+            </ul>
+
+            <h3>2. Mecanismos de Escape Tumoral</h3>
+            <ul>
+                <li><strong>Perda de MHC I:</strong> Células tumorais deixam de expressar MHC I para não serem reconhecidas pelos linfócitos T CD8+.</li>
+                <li><strong>Microambiente Imunossupressor:</strong> Recrutamento de Tregs e MDSCs; secreção de citocinas supressoras (TGF-&beta;, IL-10) e enzimas como IDO.</li>
+                <li><strong>Checkpoints (Pontos de Checagem):</strong> O tumor expressa <strong>PD-L1</strong>, que se liga ao PD-1 na célula T, inibindo-a (exaustão). Estímulo de CTLA-4 (inibidor).</li>
+            </ul>
+
+            <h3>3. Imunoterapia</h3>
+            <ul>
+                <li><strong>Inibidores de Checkpoint:</strong> Anticorpos que bloqueiam PD-1 (Nivolumab), PD-L1 ou CTLA-4, reativando a resposta T.</li>
+                <li><strong>CAR-T Cells:</strong> Linfócitos T do paciente modificados geneticamente para expressar um receptor quimérico (CAR) que reconhece o tumor sem depender do MHC.</li>
+            </ul>
+        </div>
+
+        <div id="imunodeficiencia" class="tab-content">
+            <h2>Imunodeficiências e Imunossenescência</h2>
+
+            <h3>1. Imunodeficiências Primárias (Congênitas)</h3>
+            <ul>
+                <li><strong>Humoral (Células B):</strong> <em>Agamaglobulinemia ligada ao X (Bruton):</em> Defeito na tirosina quinase de Bruton (Btk). Sem maturação de células B. Infecções bacterianas recorrentes.</li>
+                <li><strong>Celular (Células T):</strong> <em>Síndrome de DiGeorge:</em> Aplasia tímica. Falta de maturação de células T. Suscetibilidade viral/fúngica.</li>
+                <li><strong>Combinadas (SCID):</strong> Defeitos em RAG-1/RAG-2 ou ADA. Ausência de T e B funcionais. Gravíssimo.</li>
+                <li><strong>Fagócitos:</strong> <em>Doença Granulomatosa Crônica (DGC):</em> Defeito na NADPH oxidase. Falha no burst respiratório.</li>
+            </ul>
+
+            <h3>2. Imunodeficiências Secundárias</h3>
+            <ul>
+                <li><strong>HIV/AIDS:</strong> O vírus infecta células CD4+ (via gp120 e CCR5/CXCR4). Destruição de Th1/Th2 e colapso da imunidade.</li>
+                <li><strong>Desnutrição:</strong> Deficiência de micronutrientes (Zn, Se, Vit E) prejudica proliferação linfocitária.</li>
+                <li><strong>Estresse:</strong> Eixo Hipotálamo-Hipófise-Adrenal &rarr; Cortisol &rarr; Imunossupressão.</li>
+            </ul>
+
+            <h3>3. Imunossenescência (Envelhecimento)</h3>
+            <ul>
+                <li><strong>Involução Tímica:</strong> Substituição do timo por gordura &rarr; Queda drástica na produção de células T virgens (naïve).</li>
+                <li><strong>Consequências:</strong> Menor resposta a vacinas, aumento de autoanticorpos e estado inflamatório crônico (Inflammaging).</li>
+            </ul>
+        </div>
+
+        <div id="diagnostico" class="tab-content">
+            <h2>Imunodiagnóstico</h2>
+
+            <h3>1. Princípios da Interação Ag-Ac</h3>
+            <ul>
+                <li><strong>Afinidade:</strong> Força de ligação entre um único epítopo e um sítio de ligação do anticorpo.</li>
+                <li><strong>Avidez:</strong> Força total de ligação (soma das afinidades), considerando múltiplos sítios de ligação (ex: IgM pentamérica).</li>
+                <li><strong>Zona de Equivalência:</strong> Ponto ideal de concentração Ag/Ac para formar a rede (lattice) visível. Excesso de anticorpo (Prozona) causa falso negativo.</li>
+            </ul>
+
+            <h3>2. Metodologias</h3>
+            <ul>
+                <li><strong>Aglutinação:</strong> Antígeno particulado (hemácia, bactéria) + Anticorpo &rarr; Aglomerados visíveis (ex: Tipagem sanguínea).</li>
+                <li><strong>Precipitação:</strong> Antígeno solúvel + Anticorpo &rarr; Complexo insolúvel.</li>
+                <li><strong>ELISA:</strong> Uso de enzima ligada ao anticorpo que reage com substrato gerando cor. Alta sensibilidade.</li>
+                <li><strong>Imunofluorescência:</strong> Uso de fluorocromos visíveis em microscópio UV (ex: FAN para Lupus).</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Esconde todos os conteúdos
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+
+            // Remove a classe 'active' de todos os botões
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            // Mostra o conteúdo atual e adiciona a classe 'active' ao botão
+            document.getElementById(tabName).style.display = "block";
+            
+            // Pequeno delay para a animação funcionar suavemente
+            setTimeout(() => {
+                document.getElementById(tabName).classList.add("active");
+            }, 10); 
+            
+            evt.currentTarget.className += " active";
+        }
+    </script>
+
+</body>
+</html>
